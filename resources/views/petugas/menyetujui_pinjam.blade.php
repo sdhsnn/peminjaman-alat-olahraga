@@ -83,61 +83,64 @@
                         </tr>
                     </thead>
                     <tbody class="divide-y divide-gray-50">
+                        @forelse($peminjamans as $index => $item)
                         <tr class="group hover:bg-gray-50/50 transition-all">
-                            <td class="py-6 text-center font-bold text-gray-400 text-sm">01</td>
+                            <td class="py-6 text-center font-bold text-gray-400 text-sm">
+                                {{ str_pad($index + 1, 2, '0', STR_PAD_LEFT) }}
+                            </td>
                             <td class="py-6 px-4">
                                 <div class="flex items-center gap-4">
-                                    <div class="w-10 h-10 bg-[#062c21] rounded-xl flex items-center justify-center text-emerald-400 font-black shadow-lg">B</div>
+                                    <div class="w-10 h-10 bg-[#062c21] rounded-xl flex items-center justify-center text-emerald-400 font-black shadow-lg">
+                                        {{ substr($item->user->name, 0, 1) }}
+                                    </div>
                                     <div>
-                                        <p class="text-sm font-black text-gray-900 uppercase italic">Budi Santos</p>
-                                        <p class="text-[10px] text-gray-400 font-bold uppercase tracking-widest mt-0.5">Atlit Futsal</p>
+                                        <p class="text-sm font-black text-gray-900 uppercase italic">{{ $item->user->name }}</p>
+                                        <p class="text-[10px] text-gray-400 font-bold uppercase tracking-widest mt-0.5">
+                                            {{ $item->user->role ?? 'Atlet' }}
+                                        </p>
                                     </div>
                                 </div>
                             </td>
                             <td class="py-6 text-center">
-                                <span class="text-xs font-bold text-gray-600 bg-gray-100 px-3 py-1 rounded-lg">Bola Nike Magia (2x)</span>
+                                <span class="text-xs font-bold text-gray-600 bg-gray-100 px-3 py-1 rounded-lg">
+                                    {{ $item->alat->nama_alat }} ({{ $item->jumlah }}x)
+                                </span>
                             </td>
-                            <td class="py-6 text-center font-black text-gray-900 text-xs italic">3 Hari</td>
-                            <td class="py-6 text-center text-[10px] font-bold text-gray-400">02 Apr, 08:30</td>
+                            <td class="py-6 text-center font-black text-gray-900 text-xs italic">
+                                {{ \Carbon\Carbon::parse($item->tgl_pinjam)->diffInDays($item->tgl_kembali) }} Hari
+                            </td>
+                            <td class="py-6 text-center text-[10px] font-bold text-gray-400">
+                                {{ $item->created_at->format('d M, H:i') }}
+                            </td>
                             <td class="py-6">
                                 <div class="flex items-center justify-center gap-2">
-                                    <button class="bg-emerald-500 hover:bg-emerald-600 text-white text-[10px] font-black px-5 py-2 rounded-xl transition-all shadow-lg shadow-emerald-100 uppercase tracking-widest">
-                                        <i class="fas fa-check mr-1"></i> Setuju
-                                    </button>
-                                    <button class="bg-rose-50 text-rose-500 hover:bg-rose-500 hover:text-white px-3 py-2 rounded-xl transition-all border border-rose-100 shadow-sm shadow-rose-100">
-                                        <i class="fas fa-times text-xs"></i>
-                                    </button>
-                                </div>
-                            </td>
-                        </tr>
+                                    <form action="{{ route('petugas.peminjaman.update', $item->id) }}" method="POST">
+                                        @csrf
+                                        @method('PATCH')
+                                        <input type="hidden" name="status" value="disetujui">
+                                        <button type="submit" class="bg-emerald-500 hover:bg-emerald-600 text-white text-[10px] font-black px-5 py-2 rounded-xl transition-all shadow-lg shadow-emerald-100 uppercase tracking-widest">
+                                            <i class="fas fa-check mr-1"></i> Setuju
+                                        </button>
+                                    </form>
 
-                        <tr class="group hover:bg-gray-50/50 transition-all">
-                            <td class="py-6 text-center font-bold text-gray-400 text-sm">02</td>
-                            <td class="py-6 px-4">
-                                <div class="flex items-center gap-4">
-                                    <div class="w-10 h-10 bg-[#062c21] rounded-xl flex items-center justify-center text-emerald-400 font-black shadow-lg">R</div>
-                                    <div>
-                                        <p class="text-sm font-black text-gray-900 uppercase italic">Riska Amalia</p>
-                                        <p class="text-[10px] text-gray-400 font-bold uppercase tracking-widest mt-0.5">Atlit Badminton</p>
-                                    </div>
-                                </div>
-                            </td>
-                            <td class="py-6 text-center">
-                                <span class="text-xs font-bold text-gray-600 bg-gray-100 px-3 py-1 rounded-lg">Raket Yonex Astrox</span>
-                            </td>
-                            <td class="py-6 text-center font-black text-gray-900 text-xs italic">1 Hari</td>
-                            <td class="py-6 text-center text-[10px] font-bold text-gray-400">02 Apr, 09:15</td>
-                            <td class="py-6">
-                                <div class="flex items-center justify-center gap-2">
-                                    <button class="bg-emerald-500 hover:bg-emerald-600 text-white text-[10px] font-black px-5 py-2 rounded-xl transition-all shadow-lg shadow-emerald-100 uppercase tracking-widest">
-                                        <i class="fas fa-check mr-1"></i> Setuju
-                                    </button>
-                                    <button class="bg-rose-50 text-rose-500 hover:bg-rose-500 hover:text-white px-3 py-2 rounded-xl transition-all border border-rose-100 shadow-sm shadow-rose-100">
-                                        <i class="fas fa-times text-xs"></i>
-                                    </button>
+                                    <form action="{{ route('petugas.peminjaman.update', $item->id) }}" method="POST">
+                                        @csrf
+                                        @method('PATCH')
+                                        <input type="hidden" name="status" value="ditolak">
+                                        <button type="submit" class="bg-rose-50 text-rose-500 hover:bg-rose-500 hover:text-white px-3 py-2 rounded-xl transition-all border border-rose-100 shadow-sm shadow-rose-100">
+                                            <i class="fas fa-times text-xs"></i>
+                                        </button>
+                                    </form>
                                 </div>
                             </td>
                         </tr>
+                        @empty
+                        <tr>
+                            <td colspan="6" class="py-10 text-center text-gray-400 font-bold italic uppercase text-xs tracking-widest">
+                                Tidak ada permintaan peminjaman saat ini.
+                            </td>
+                        </tr>
+                        @endforelse
                     </tbody>
                 </table>
             </div>

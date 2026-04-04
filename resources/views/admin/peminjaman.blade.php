@@ -26,27 +26,29 @@
         </div>
 
         <nav class="flex-1 px-6 space-y-2">
-            <p class="text-[10px] font-bold text-emerald-500/50 uppercase tracking-[0.2em] mb-4">Main Menu</p>
-            <a href="/admin/dashboard" class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-white/10 text-emerald-100/70 hover:text-white transition-all">
-                <i class="fas fa-chart-pie w-5"></i> Dashboard
-            </a>
-            <a href="/admin/users" class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-white/10 text-emerald-100/70 hover:text-white transition-all">
-                <i class="fas fa-user-friends w-5"></i> Member Atlet
-            </a>
-            <a href="/admin/alat" class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-white/10 text-emerald-100/70 hover:text-white transition-all">
-                <i class="fas fa-volleyball-ball w-5"></i> Katalog Alat
-            </a>
+        <p class="text-[10px] font-bold text-emerald-500/50 uppercase tracking-[0.2em] mb-4">Main Menu</p>
+        <a href="/admin/dashboard" class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-white/10 transition-all text-emerald-100/70 hover:text-white">
+            <i class="fas fa-chart-pie w-5"></i> Dashboard
+        </a>
+        <a href="/admin/users" class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-white/10 transition-all text-emerald-100/70 hover:text-white">
+            <i class="fas fa-user-friends w-5"></i> Member Atlet
+        </a>
+        <a href="/admin/alat" class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-white/10 transition-all text-emerald-100/70 hover:text-white">
+            <i class="fas fa-volleyball-ball w-5"></i> Katalog Alat
+        </a>
+        
+        <div class="pt-6">
+            <p class="text-[10px] font-bold text-emerald-500/50 uppercase tracking-[0.2em] mb-4">Transaksi</p>
             
-            <div class="pt-6">
-                <p class="text-[10px] font-bold text-emerald-500/50 uppercase tracking-[0.2em] mb-4">Transaksi</p>
-                <a href="/admin/peminjaman" class="flex items-center gap-3 px-4 py-3 rounded-xl bg-orange-500 shadow-lg shadow-orange-900/20 text-white transition-all">
-                    <i class="fas fa-calendar-plus w-5"></i> Sewa Alat
-                </a>
-                <a href="/admin/pengembalian" class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-white/10 text-emerald-100/70 hover:text-white transition-all">
-                    <i class="fas fa-file-import w-5"></i> Pengembalian
-                </a>
-            </div>
-        </nav>
+            <a href="/admin/peminjaman" class="flex items-center gap-3 px-4 py-3 rounded-xl bg-emerald-600 shadow-lg shadow-emerald-900/20 text-white transition-all mb-2">
+                <i class="fas fa-calendar-plus w-5"></i> Sewa Alat
+            </a>
+
+            <a href="/admin/pengembalian" class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-white/10 transition-all text-emerald-100/70 hover:text-white">
+                <i class="fas fa-file-import w-5"></i> Pengembalian
+            </a>
+        </div>
+    </nav>
 
         <div class="p-6 border-t border-emerald-900/50">
             <form method="POST" action="/logout">
